@@ -1,0 +1,45 @@
+{
+    "name": "ROS 2 Humble Dynamic Subscription",
+    "build": {
+        "dockerfile": "../docker/humble.Dockerfile",
+        // "dockerfile": "../../docker/jazzy.Dockerfile",
+        "context": "..",
+        "args": {
+            "USERNAME": "ros",
+            "USER_UID": "1000",
+            "USER_GID": "1000"
+        }
+    },
+    "runArgs": [
+        "--security-opt=label=disable"
+    ],
+    "workspaceMount": "source=${localWorkspaceFolder}/,target=/workspaces/${localWorkspaceFolderBasename},type=bind",
+    "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+    "remoteUser": "ros",
+    "updateRemoteUserUID": true,
+    "features": {
+        "ghcr.io/devcontainers/features/git:1": {},
+        "ghcr.io/devcontainers/features/github-cli:1": {}
+    },
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "terminal.integrated.defaultProfile.linux": "bash",
+                "C_Cpp.intelliSenseEngine": "disabled",
+                "clangd.arguments": [
+                    "--background-index"
+                ],
+                "editor.formatOnSave": true,
+                "cmake.configureOnOpen": false
+            },
+            "extensions": [
+                "ms-vscode.cpptools",
+                "llvm-vs-code-extensions.vscode-clangd",
+                "ms-vscode.cmake-tools",
+                "Ranch-Hand-Robotics.rde-ros-2",
+                "xaver.clang-format"
+            ]
+        }
+    },
+    "postCreateCommand": "bash -lc 'rosdep update || true'"
+}

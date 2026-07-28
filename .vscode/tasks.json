@@ -1,0 +1,35 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "ROS 2: Build",
+            "type": "shell",
+            "command": "colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "ROS 2: Test",
+            "type": "shell",
+            "command": "colcon test --event-handlers console_direct+",
+            "problemMatcher": [
+                "$gcc"
+            ]
+        },
+        {
+            "label": "ROS 2: Clean",
+            "type": "shell",
+            "command": "rm -rf build install log"
+        },
+        {
+            "label": "ROS 2: Build Release",
+            "type": "shell",
+            "command": "colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release"
+        }
+    ]
+}

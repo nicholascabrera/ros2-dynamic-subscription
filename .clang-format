@@ -1,0 +1,29 @@
+BasedOnStyle: LLVM
+
+Language: Cpp
+
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+
+ColumnLimit: 100
+
+BreakBeforeBraces: Allman
+
+AllowShortFunctionsOnASingleLine: Empty
+
+NamespaceIndentation: None
+
+PointerAlignment: Left
+
+DerivePointerAlignment: false
+
+SortIncludes: true
+
+IncludeBlocks: Regroup
+
+SpaceAfterCStyleCast: false
+
+AllowShortIfStatementsOnASingleLine: false
+
+AllowShortLoopsOnASingleLine: false

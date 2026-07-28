@@ -1,0 +1,27 @@
+{
+    "cmake.sourceDirectory": "/workspaces/ros2-dynamic-subscription/src/dynamic_subscription_c",
+    "ROS2.distro": "humble",
+    "python.autoComplete.extraPaths": [
+        "/opt/ros/humble/lib/python3.10/site-packages",
+        "/opt/ros/humble/local/lib/python3.10/dist-packages"
+    ],
+    "python.analysis.extraPaths": [
+        "/opt/ros/humble/lib/python3.10/site-packages",
+        "/opt/ros/humble/local/lib/python3.10/dist-packages"
+    ],
+    "editor.formatOnSave": true,
+    "C_Cpp.intelliSenseEngine": "disabled",
+    "clangd.arguments": [
+        "--background-index",
+        "--clang-tidy"
+    ],
+    "clang-format.executable": "/usr/bin/clang-format",
+    "cmake.configureOnOpen": false,
+    "files.associations": {
+        "*.msg": "text",
+        "*.srv": "text",
+        "*.action": "text"
+    },
+    "editor.insertSpaces": true,
+    "editor.tabSize": 4
+}
