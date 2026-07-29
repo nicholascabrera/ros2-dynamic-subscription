@@ -1,0 +1,37 @@
+name: Lint
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  clang:
+    runs-on: ubuntu-latest
+
+    container:
+      image: ros:humble
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Install dependencies
+      run: |
+        apt update
+        apt install -y clang-tidy clang-format
+
+    - name: Format check
+      run: |
+        find src -name "*.cpp" -o -name "*.hpp" \
+        | xargs clang-format --dry-run --Werror
+
+    - name: Tidy
+      run: |
+        colcon build \
+          --cmake-args \
+          -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+
+        find src -name "*.cpp" \
+        | xargs clang-tidy \
+          -p build
