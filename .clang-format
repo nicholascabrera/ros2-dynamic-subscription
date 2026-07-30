@@ -27,3 +27,20 @@ BinPackArguments: false
 BinPackParameters: false
 
 SpaceAfterTemplateKeyword: false
+
+# # Ensure the formatter doesn't wrap lines too early
+# ColumnLimit: 100
+
+# # Prevent forcing arguments onto separate lines if they can fit on one
+# BinPackArguments: true
+# BinPackParameters: true
+
+# # Keep function arguments grouped closely together
+# AllowAllArgumentsOnNextLine: true
+# AllowAllParametersOnNextLine: true
+
+# # Control how the '=' operator breaks lines
+# PenaltyBreakAssignment: 100
+
+# Choose a baseline style that defaults to cleaner layouts
+# BasedOnStyle: Google
